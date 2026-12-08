@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity Feed UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head><body><main class="page">
+<header class="hero"><h1>ACTIVITY FEED UI UPGRADE</h1><p>HTML | CSS</p></header>
+<section class="feed-section basic-section">
+<h2>BASIC ACTIVITY FEED</h2>
+<div class="basic-feed feed-card">
+  <article class="basic-item">
+    <div class="initial-avatar">JD</div>
+    <div class="item-copy"><strong>John Doe</strong><p>created a new project</p><time>2 minutes ago</time></div>
+    <button class="dots" aria-label="John Doe activity options">···</button>
+    <div class="item-menu" hidden><button data-action="View activity">View activity</button><button data-action="Copy link">Copy link</button></div>
+  </article>
+  <article class="basic-item">
+    <div class="initial-avatar">SM</div>
+    <div class="item-copy"><strong>Sarah Miller</strong><p>updated the document</p><time>15 minutes ago</time></div>
+    <button class="dots" aria-label="Sarah Miller activity options">···</button>
+    <div class="item-menu" hidden><button data-action="View activity">View activity</button><button data-action="Copy link">Copy link</button></div>
+  </article>
+  <article class="basic-item">
+    <div class="initial-avatar">RW</div>
+    <div class="item-copy"><strong>Robert Williams</strong><p>commented on a task</p><time>1 hour ago</time></div>
+    <button class="dots" aria-label="Robert Williams activity options">···</button>
+    <div class="item-menu" hidden><button data-action="View activity">View activity</button><button data-action="Copy link">Copy link</button></div>
+  </article>
+</div>
+<p class="feed-status" id="basicStatus" aria-live="polite"></p>
+</section>
+<section class="feed-section premium-section">
+<h2>PREMIUM ACTIVITY FEED</h2>
+<div class="premium-feed feed-card">
+  <div class="feed-heading"><h3>Premium Activity Feed</h3>
+    <div class="filter-wrap">
+      <button class="filter-toggle" id="filterToggle" aria-label="Filter activities" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/></svg>
+      </button>
+      <div class="filter-menu" id="filterMenu" hidden>
+        <button class="filter-option selected" data-filter="all"><span>✓</span>All</button>
+        <button class="filter-option" data-filter="new"><span></span>New</button>
+        <button class="filter-option" data-filter="updates"><span></span>Updates</button>
+        <button class="filter-option" data-filter="comments"><span></span>Comments</button>
+      </div>
+    </div>
+  </div>
+  <div class="timeline">
+    <article class="timeline-row" data-type="new">
+      <div class="timeline-marker plus-marker">+</div>
+      <div class="activity-card">
+        <div class="photo-avatar avatar-jd">JD</div>
+        <div class="activity-copy"><strong>John Doe</strong><p>Created a <b>new project</b></p><time><i></i>2 min ago</time></div>
+        <span class="activity-tag tag-new">New</span>
+      </div>
+    </article>
+    <article class="timeline-row" data-type="updates">
+      <div class="timeline-marker edit-marker"><svg viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg></div>
+      <div class="activity-card">
+        <div class="photo-avatar avatar-sm">SM</div>
+        <div class="activity-copy"><strong>Sarah Miller</strong><p>Updated the <b>document</b></p><time><i></i>15 min ago</time></div>
+        <span class="activity-tag tag-update">Update</span>
+      </div>
+    </article>
+    <article class="timeline-row" data-type="comments">
+      <div class="timeline-marker comment-marker"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-3.7-.8L4 20l1.2-3.5A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></svg></div>
+      <div class="activity-card">
+        <div class="photo-avatar avatar-rw">RW</div>
+        <div class="activity-copy"><strong>Robert Williams</strong><p>Commented on a <b>task</b></p><time><i></i>1 hour ago</time></div>
+        <button class="activity-tag tag-comment" id="commentAction">Comment</button>
+      </div>
+    </article>
+  </div>
+  <div class="empty-state" id="emptyState" hidden>No activities in this filter.</div>
+</div>
+<p class="feed-status" id="premiumStatus" aria-live="polite"></p>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+<section class="code-grid">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;section class="activity-feed premium"&gt;
+  &lt;div class="header"&gt;
+    &lt;h2&gt;Activity Feed&lt;/h2&gt;
+    &lt;div class="filter"&gt;
+      &lt;button class="filter-btn"&gt;⚙&lt;/button&gt;
+      &lt;div class="filter-menu"&gt;
+        &lt;button&gt;All&lt;/button&gt;
+        &lt;button&gt;New&lt;/button&gt;
+        &lt;button&gt;Updates&lt;/button&gt;
+        &lt;button&gt;Comments&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="timeline"&gt;
+    &lt;div class="activity-item"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.activity-feed.premium</em> {
+  border: 1px solid #e5f2f0;
+  box-shadow: 0 18px 45px rgba(52,144,139,.08);
+}
+<em>.timeline</em> { position: relative; }
+<em>.timeline::before</em> {
+  content: "";
+  position: absolute;
+  left: 18px; top: 0; bottom: 0;
+  width: 2px; background: #cce9e5;
+}
+<em>.activity-item</em> {
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.05);
+}</code></pre></div>
+</section>
+</main><script src="js/app.js"></script></body></html>
